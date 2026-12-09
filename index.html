@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SENA Comfort Chair</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout concept: warm editorial single page. A giant SENA wordmark sits behind the chair photo in the hero,
+   then sections alternate sage / ivory / brown / denim with soft rounded photo cards and an asymmetric feature grid. */
+:root{
+  --ivory:#F1EFE7;
+  --ivory-2:#E7E4D9;
+  --sage:#BEC3AC;
+  --olive:#858875;
+  --brown:#38342D;
+  --wood:#A58C72;
+  --wood-soft:#DDD3C5;
+  --denim:#647487;
+  --ink:#38342D;
+  --ink-soft:rgba(56,52,45,.8);
+  --on-dark:#F1EFE7;
+  --on-dark-soft:rgba(241,239,231,.84);
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --radius-xl:44px;
+  --radius-lg:32px;
+  --radius-md:22px;
+  --gutter-l:max(16px,env(safe-area-inset-left,0px));
+  --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  --giant:min(29vw,23.5rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--font-body);font-size:1.125rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--sage)}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;text-wrap:balance;line-height:1.02;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ivory),0 0 0 6px var(--denim);border-radius:12px}
+.wrap{width:100%;max-width:1320px;margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.eyebrow{font-weight:700;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:.7em;min-height:54px;padding:.9rem 1.6rem;border-radius:999px;background:var(--brown);color:var(--ivory);font-weight:600;font-size:1.0625rem;text-decoration:none;border:0;transition:transform .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px);background:#4a453c}
+.btn svg{width:1.1em;height:1.1em}
+.btn.light{background:var(--ivory);color:var(--brown)}
+.btn.light:hover{background:#fff}
+
+/* header */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--sage)}
+.bar-in{display:flex;align-items:center;gap:2rem;min-height:72px}
+.brand{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:900;font-size:1.75rem;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.brand i{width:.55rem;height:.55rem;border-radius:50%;background:var(--brown);display:block;transform:translateY(-.35rem)}
+.links{display:flex;gap:.4rem;margin-left:auto}
+.links a{padding:.55rem 1rem;border-radius:999px;text-decoration:none;font-weight:500;transition:background .2s}
+.links a:hover{background:rgba(56,52,45,.1)}
+.menu-btn{display:none;margin-left:auto;background:var(--brown);color:var(--ivory);border:0;border-radius:999px;min-height:46px;padding:.5rem 1.2rem;font-weight:600}
+
+/* hero */
+.hero{background:var(--sage);overflow-x:clip;padding-bottom:clamp(2.5rem,5vw,4.5rem)}
+.hero-inner{position:relative;padding-top:clamp(.5rem,2vw,1.5rem)}
+.wordmark{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:900;font-size:var(--giant);line-height:.82;letter-spacing:-.03em;color:var(--ivory);text-align:center;user-select:none;position:relative;z-index:1;display:flex;justify-content:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.wordmark span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}
+.wordmark span:nth-child(2){animation-delay:.08s}.wordmark span:nth-child(3){animation-delay:.16s}.wordmark span:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{transform:translateY(28%)}to{transform:none}}
+.stage{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,480px) minmax(0,1fr);gap:clamp(1rem,3vw,3rem);margin-top:calc(var(--giant)*-.34);align-items:stretch}
+.hero-card{position:relative;align-self:start;width:100%;aspect-ratio:3/4;border-radius:var(--radius-xl);overflow:hidden;background:#e6e7ea;box-shadow:0 40px 70px -30px rgba(56,52,45,.5);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.hero-card img{width:100%;height:100%;object-fit:cover;object-position:50% 56%;transition:opacity .2s ease}
+.hero-tag{position:absolute;left:18px;bottom:18px;background:var(--ivory);color:var(--brown);border-radius:999px;padding:.4rem .95rem;font-weight:600;font-size:.9375rem}
+.copy{align-self:end;display:flex;flex-direction:column;gap:1.1rem;padding-bottom:.5rem}
+.copy h1{font-weight:800;font-size:clamp(2rem,3vw,2.9rem);color:var(--brown)}
+.copy p{max-width:30ch;color:var(--ink-soft)}
+.copy .btn{align-self:flex-start;margin-top:.4rem}
+.rail{align-self:start;justify-self:start;display:flex;flex-direction:column;gap:.7rem;max-width:116px;width:100%}
+.rail-grid{display:flex;flex-direction:column;gap:.7rem}
+.rail-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.thumb{background:var(--ivory);border:0;border-radius:24px;padding:6px 6px 8px;text-align:center;font-weight:600;font-size:.875rem;line-height:1.3;transition:transform .2s,box-shadow .2s}
+.thumb:hover{transform:translateY(-2px)}
+.thumb[aria-pressed="true"]{box-shadow:0 0 0 3px var(--brown)}
+.thumb .ph{display:block;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#e6e7ea;margin-bottom:.3rem}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;transform:scale(1.15)}
+.rail .btn{min-height:46px;padding:.5rem .6rem;font-size:.875rem;justify-content:center;text-align:center}
+
+/* ticker */
+.ticker{background:var(--brown);color:var(--on-dark);overflow:hidden;padding:1.1rem 0}
+.track{display:flex;width:max-content;animation:slide 32s linear infinite}
+.track span{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:700;font-size:clamp(1.5rem,3vw,2.4rem);white-space:nowrap;padding-right:1.4rem;opacity:.9}
+.track span b{color:var(--sage);font-weight:700;margin-left:1.4rem}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.wordmark span{animation:none}}
+
+/* section base */
+section{position:relative}
+.pad{padding-block:clamp(4rem,9vw,8rem)}
+
+/* story */
+.story{background:var(--ivory)}
+.story-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,5vw,5rem);align-items:end}
+.story h2{font-weight:800;font-size:clamp(2.6rem,6.6vw,6rem)}
+.story-copy{display:flex;flex-direction:column;gap:1rem;color:var(--ink-soft)}
+.story-media{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1rem,3vw,2.5rem);margin-top:clamp(2.5rem,5vw,4.5rem);align-items:start}
+.photo{position:relative;border-radius:var(--radius-xl);overflow:hidden;background:#e6e7ea}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo figcaption,.chip{position:absolute;left:16px;bottom:16px;background:var(--ivory);color:var(--brown);border-radius:999px;padding:.4rem .95rem;font-weight:600;font-size:.9375rem;max-width:calc(100% - 32px)}
+.story-media .photo{aspect-ratio:3/4}
+.story-side{display:flex;flex-direction:column;gap:clamp(1.5rem,3vw,2.5rem);margin-top:clamp(0rem,6vw,5rem)}
+.vcard{position:relative;border-radius:var(--radius-xl);overflow:hidden;background:#222;aspect-ratio:16/9}
+.vcard video{width:100%;height:100%;object-fit:cover}
+.vbtn{position:absolute;inset:auto auto 16px 16px;display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:.5rem 1.2rem .5rem .6rem;border-radius:999px;border:0;background:var(--ivory);color:var(--brown);font-weight:600}
+.vbtn .dot{width:38px;height:38px;border-radius:50%;background:var(--brown);color:var(--ivory);display:grid;place-items:center}
+.vbtn svg{width:16px;height:16px}
+.vcard .ico-pause{display:none}
+.vcard.playing .ico-pause{display:block}
+.vcard.playing .ico-play{display:none}
+.statement{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:700;font-size:clamp(1.6rem,2.8vw,2.4rem);line-height:1.12;max-width:20ch}
+.statement em{font-style:italic;color:var(--olive)}
+
+/* meet */
+.meet{background:var(--sage)}
+.meet-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.meet h2{font-weight:900;font-size:clamp(2.8rem,7vw,6.4rem);margin-bottom:1.5rem}
+.meet p{max-width:46ch;color:var(--ink-soft);font-size:1.1875rem}
+.pillars{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.8rem 0 2.2rem}
+.pillars span{border:2px solid var(--brown);border-radius:999px;padding:.4rem 1.1rem;font-weight:600}
+.collage{position:relative;padding-bottom:12%}
+.collage .big{aspect-ratio:4/5;border-radius:var(--radius-xl) var(--radius-xl) 220px var(--radius-xl);overflow:hidden;background:#e6e7ea;box-shadow:0 40px 70px -35px rgba(56,52,45,.55)}
+.collage .big img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.collage .small{position:absolute;width:42%;aspect-ratio:3/4;left:-6%;bottom:0;border-radius:var(--radius-lg);overflow:hidden;border:8px solid var(--sage);background:#e6e7ea;transform:rotate(-3deg)}
+.collage .small img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+
+/* features */
+.features{background:var(--ivory)}
+.features h2{font-weight:800;font-size:clamp(2.6rem,6.2vw,5.6rem);max-width:14ch;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem)}
+.fcard{border-radius:var(--radius-xl);padding:clamp(12px,1.4vw,18px);display:flex;flex-direction:column;gap:1.1rem;min-width:0}
+.fcard .shot{position:relative;flex:1;min-height:clamp(240px,28vw,380px);border-radius:calc(var(--radius-xl) - 14px);overflow:hidden;background:#e6e7ea}
+.fcard .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fcard .txt{padding:.2rem clamp(.6rem,1.2vw,1.1rem) clamp(.7rem,1.2vw,1.1rem)}
+.fcard h3{font-weight:800;font-size:clamp(1.7rem,2.6vw,2.3rem);margin-bottom:.5rem}
+.fcard p{font-size:1.0625rem}
+.f-a{grid-column:span 7;background:var(--sage)}
+.f-b{grid-column:span 5;background:var(--brown);color:var(--on-dark)}
+.f-b p{color:var(--on-dark-soft)}
+.f-c{grid-column:span 5;background:var(--wood-soft)}
+.f-d{grid-column:span 7;background:var(--denim);color:var(--on-dark)}
+.f-d p{color:var(--on-dark-soft)}
+.f-e{grid-column:span 12;background:var(--ivory-2);flex-direction:row;align-items:stretch;gap:clamp(1rem,3vw,3rem)}
+.f-e .shot{flex:0 0 min(34%,360px);min-height:260px}
+.f-e .txt{align-self:center;max-width:52ch}
+.f-b .shot img{object-position:50% 50%}
+.f-a .shot img{object-position:50% 50%}
+.f-d .shot img{object-position:50% 40%}
+
+/* life */
+.life{background:var(--denim);color:var(--on-dark)}
+.life h2{font-weight:800;font-size:clamp(2.6rem,6.4vw,5.8rem);max-width:19ch;margin-bottom:1rem}
+.life .lead{max-width:50ch;color:var(--on-dark-soft);margin-bottom:clamp(2rem,4vw,3.5rem)}
+.life-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem)}
+.life-grid .vcard,.life-grid .photo{border-radius:var(--radius-xl)}
+.l1{grid-column:span 7}.l2{grid-column:span 5}.l3{grid-column:span 5}.l4{grid-column:span 7}
+.life-grid .photo{min-height:260px}
+.life-grid .photo img{position:absolute;inset:0}
+.life .vcard .chip,.life .photo .chip{left:16px;bottom:16px}
+.life .vcard .vbtn{inset:16px 16px auto auto;padding:.4rem 1rem .4rem .45rem;min-height:46px}
+.life .vcard .vbtn .dot{width:34px;height:34px}
+
+/* gallery */
+.gallery{background:var(--ivory)}
+.gallery h2{font-weight:800;font-size:clamp(2.6rem,6.2vw,5.6rem);margin-bottom:clamp(2rem,4vw,3.5rem);max-width:12ch}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,1.6vw,1.4rem);align-items:start}
+.stack{display:flex;flex-direction:column;gap:clamp(.8rem,1.6vw,1.4rem)}
+.stack:nth-child(2){padding-top:clamp(2rem,6vw,5rem)}
+.g{position:relative;display:block;width:100%;border:0;padding:0;border-radius:var(--radius-lg);overflow:hidden;background:#e6e7ea;text-align:left}
+.g img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.g:hover img{transform:scale(1.04)}
+.g .chip{pointer-events:none}
+.ar-p{aspect-ratio:3/4}.ar-l{aspect-ratio:3/2}.ar-s{aspect-ratio:1}
+.g.focus-chair img{object-position:50% 58%}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(40,37,32,.94);display:none;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lb.open{display:flex}
+.lb figure{display:flex;flex-direction:column;align-items:center;gap:.8rem;max-width:min(1100px,100%)}
+.lb img{max-height:78vh;width:auto;max-width:100%;border-radius:20px;object-fit:contain}
+.lb figcaption{color:var(--on-dark);font-weight:600}
+.lb button{position:absolute;background:var(--ivory);color:var(--brown);border:0;border-radius:50%;width:52px;height:52px;font-size:1.5rem;display:grid;place-items:center}
+.lb .x{top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px))}
+.lb .pv{left:max(12px,env(safe-area-inset-left,0px));top:50%}
+.lb .nx{right:max(12px,env(safe-area-inset-right,0px));top:50%}
+
+/* footer */
+.closing{background:var(--brown);color:var(--on-dark);overflow-x:clip}
+.closing .big{font-weight:900;font-size:clamp(3rem,10.5vw,10rem);line-height:.92;letter-spacing:-.02em;max-width:11ch}
+.closing .big em{font-style:italic;color:var(--sage)}
+.closing .sub{max-width:44ch;color:var(--on-dark-soft);margin:1.6rem 0 2rem;font-size:1.1875rem}
+.foot{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:2.5rem;margin-top:clamp(3.5rem,7vw,6rem);padding-top:2.5rem;border-top:1px solid rgba(241,239,231,.22)}
+.foot h4{margin:0 0 1rem;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--sage)}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot .word{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:900;font-size:2.4rem;letter-spacing:.04em;margin-bottom:.8rem}
+.foot p{color:var(--on-dark-soft);max-width:36ch}
+.mark{display:flex;align-items:center;gap:.9rem;margin-top:1.4rem;color:var(--on-dark-soft);font-size:.9375rem}
+.mark img{width:84px;height:84px;object-fit:cover;object-position:62% 52%;border-radius:20px}
+.legal{margin-top:2.5rem;padding-bottom:clamp(1.5rem,3vw,2.5rem);color:var(--on-dark-soft);font-size:.9375rem}
+.note{opacity:.7}
+
+/* responsive */
+@media (max-width:980px){
+  :root{--giant:min(30vw,18rem)}
+  .stage{grid-template-columns:minmax(0,1fr);margin-top:calc(var(--giant)*-.14);gap:1.6rem}
+  .hero-card{width:min(88%,430px);margin-inline:auto;order:-1}
+  .copy{align-self:start;max-width:560px;margin-inline:auto;width:100%}
+  .rail{flex-direction:column;max-width:560px;margin-inline:auto;justify-self:stretch}
+  .rail-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+  .rail .btn{align-self:flex-start;padding:.6rem 1.3rem}
+  .story-head,.meet-grid,.story-media{grid-template-columns:minmax(0,1fr)}
+  .story-side{margin-top:0}
+  .story-media .photo{aspect-ratio:4/5;max-width:520px}
+  .collage{max-width:560px;margin-inline:auto;width:100%}
+  .f-a,.f-b,.f-c,.f-d{grid-column:span 12}
+  .f-e{flex-direction:column}.f-e .shot{flex:none;width:100%}
+  .l1,.l2,.l3,.l4{grid-column:span 12}
+  .life-grid .photo{aspect-ratio:4/3}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .links{display:none;position:absolute;top:calc(100% + 6px);left:var(--gutter-l);right:var(--gutter-r);margin:0;flex-direction:column;background:var(--ivory);border-radius:var(--radius-md);padding:.6rem;box-shadow:0 20px 40px -20px rgba(56,52,45,.5)}
+  .links.open{display:flex}
+  .links a{padding:.9rem 1rem;font-size:1.125rem}
+  .menu-btn{display:block}
+  .bar-in{position:relative}
+  .gal{display:block;columns:2;column-gap:.8rem}
+  .stack{display:contents}
+  .stack:nth-child(2){padding-top:0}
+  .g{margin-bottom:.8rem;break-inside:avoid}
+  .g .chip{font-size:.8125rem;left:10px;bottom:10px;padding:.3rem .7rem}
+}
+@media (max-width:520px){
+  body{font-size:1.0625rem}
+  .foot{grid-template-columns:minmax(0,1fr)}
+  .hero-tag{font-size:.875rem}
+}
+[hidden]{display:none!important}
+</style>
+
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#home" aria-label="SENA, back to top">SENA<i></i></a>
+    <nav id="nav" class="links" aria-label="Main">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main>
+<!-- 01 HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-inner" id="heroInner">
+    <p class="wordmark" id="wordmark" aria-hidden="true"><span>S</span><span>E</span><span>N</span><span>A</span></p>
+    <div class="stage">
+      <div class="copy">
+        <p class="eyebrow">Support Every New Age.</p>
+        <h1>COMFORT FOR EVERY AGE.</h1>
+        <p>Thoughtfully designed to support everyday movement, comfort, and independence.</p>
+        <a class="btn" href="#meet">Discover SENA
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </a>
+      </div>
+      <div class="hero-card" id="heroCard">
+        <img id="heroImg" src="img/isometri.webp" width="1300" height="1950" alt="SENA Comfort Chair seen from an angle: white frame, grey quilted backrest, wooden top rail and denim side pockets">
+        <span class="hero-tag" id="heroTag">Angled view</span>
+      </div>
+      <div class="rail">
+        <p class="rail-label">Every angle</p>
+        <div class="rail-grid">
+          <button class="thumb" type="button" aria-pressed="true" data-src="img/isometri.webp" data-label="Angled view" data-alt="SENA Comfort Chair seen from an angle: white frame, grey quilted backrest, wooden top rail and denim side pockets"><span class="ph"><img src="img/isometri.webp" alt="" loading="lazy"></span>Angled</button>
+          <button class="thumb" type="button" aria-pressed="false" data-src="img/depan.webp" data-label="Front view" data-alt="SENA Comfort Chair, front view"><span class="ph"><img src="img/depan.webp" alt="" loading="lazy"></span>Front</button>
+          <button class="thumb" type="button" aria-pressed="false" data-src="img/kiri.webp" data-label="Side view" data-alt="SENA Comfort Chair, side view showing the denim storage pockets"><span class="ph"><img src="img/kiri.webp" alt="" loading="lazy"></span>Side</button>
+          <button class="thumb" type="button" aria-pressed="false" data-src="img/belakang.webp" data-label="Back view" data-alt="SENA Comfort Chair, back view"><span class="ph"><img src="img/belakang.webp" alt="" loading="lazy"></span>Back</button>
+        </div>
+        <a class="btn" href="#gallery">More views</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span>ERGONOMICS<b>//</b></span><span>SAFETY<b>//</b></span><span>COMFORT<b>//</b></span><span>INDEPENDENCE<b>//</b></span>
+    <span>ERGONOMICS<b>//</b></span><span>SAFETY<b>//</b></span><span>COMFORT<b>//</b></span><span>INDEPENDENCE<b>//</b></span>
+    <span>ERGONOMICS<b>//</b></span><span>SAFETY<b>//</b></span><span>COMFORT<b>//</b></span><span>INDEPENDENCE<b>//</b></span>
+    <span>ERGONOMICS<b>//</b></span><span>SAFETY<b>//</b></span><span>COMFORT<b>//</b></span><span>INDEPENDENCE<b>//</b></span>
+  </div>
+</div>
+
+<!-- 02 STORY -->
+<section class="story pad" id="about">
+  <div class="wrap">
+    <div class="story-head">
+      <h2>A Little More Comfort, Every Day.</h2>
+      <div class="story-copy">
+        <p>Sitting down and standing up are movements most of us never think about. For many older adults they become small moments of effort and hesitation, repeated again and again through the day, often in the one place that should feel safest: home.</p>
+        <p>SENA was made for those moments. A firm armrest to hold, a cushion that supports without swallowing you, and the things you reach for all day kept right beside you.</p>
+      </div>
+    </div>
+    <div class="story-media">
+      <figure class="photo">
+        <img src="img/nenek.webp" width="1300" height="1950" alt="An older woman sitting comfortably in the SENA chair, reading a small book, with a phone, wallet and water bottle in the side pockets" loading="lazy">
+        <figcaption>Reading, with everything within reach.</figcaption>
+      </figure>
+      <div class="story-side">
+        <div class="vcard" id="filmCard">
+          <video id="film" preload="metadata" playsinline poster="img/film-poster.webp" aria-label="SENA Comfort Chair brand film, 13 seconds">
+            <source src="vid/film.mp4" type="video/mp4">
+          </video>
+          <button class="vbtn" id="filmBtn" type="button" aria-label="Play the SENA film with sound">
+            <span class="dot"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></span>Watch the film
+          </button>
+        </div>
+        <p class="statement">Sitting down and standing up, made <em>a little easier.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 MEET -->
+<section class="meet pad" id="meet">
+  <div class="wrap meet-grid">
+    <div>
+      <p class="eyebrow" style="margin-bottom:1rem">Our one and only chair</p>
+      <h2>Meet SENA Comfort Chair.</h2>
+      <p>SENA is an ergonomic chair thoughtfully designed to support older adults during everyday sitting and standing activities. Combining comfort, functionality, and supportive features, SENA helps make everyday movements easier and more comfortable.</p>
+      <div class="pillars" aria-label="What SENA focuses on"><span>Ergonomics</span><span>Safety</span><span>Comfort</span></div>
+      <a class="btn" href="#features">Explore the features
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </a>
+    </div>
+    <div class="collage">
+      <div class="big"><img src="img/depan.webp" width="1300" height="1950" alt="SENA Comfort Chair, front view" loading="lazy"></div>
+      <div class="small"><img src="img/kiri.webp" width="1300" height="1950" alt="SENA Comfort Chair, side view" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 FEATURES -->
+<section class="features pad" id="features">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom:1rem">Thoughtful features</p>
+    <h2>Designed with Every Detail in Mind.</h2>
+    <div class="bento">
+      <article class="fcard f-a">
+        <div class="shot"><img src="img/crop-armrest.webp" alt="Close view of the padded SENA armrests with dark mesh grip zones" loading="lazy"></div>
+        <div class="txt">
+          <h3>Supportive Armrest</h3>
+          <p>Padded armrests with dark mesh grip zones sit right where hands land. There is always something solid to hold when sitting down and something to press against when standing up.</p>
+        </div>
+      </article>
+      <article class="fcard f-b">
+        <div class="shot"><img src="img/tangan.webp" alt="An older hand pressing the button of the SENA armrest mechanism" loading="lazy"></div>
+        <div class="txt">
+          <h3>Adjustable Mechanism</h3>
+          <p>The push-and-pull armrest mechanism gives support exactly where the movement needs it. One simple button, easy for an older hand to find.</p>
+        </div>
+      </article>
+      <article class="fcard f-c">
+        <div class="shot"><img src="img/crop-cushion.webp" alt="The SENA seat cushion with the white frame beneath it" loading="lazy"></div>
+        <div class="txt">
+          <h3>Comfortable Cushion</h3>
+          <p>High Density Foam and Memory Foam work together. Firm enough to push up from, soft enough to sit in comfortably through a long afternoon.</p>
+        </div>
+      </article>
+      <article class="fcard f-d">
+        <div class="shot"><img src="img/crop-pocket.webp" alt="Denim side pockets holding a phone, wallet, notebook and water bottle" loading="lazy"></div>
+        <div class="txt">
+          <h3>Practical Storage</h3>
+          <p>Denim pockets on the side hold a phone, a wallet, a notebook or a water bottle, so what you need all day stays within reach.</p>
+        </div>
+      </article>
+      <article class="fcard f-e">
+        <div class="shot"><img src="img/crop-backrest.webp" alt="The quilted diamond-stitch backrest with its natural wood top rail" loading="lazy"></div>
+        <div class="txt">
+          <h3>Supportive Backrest</h3>
+          <p>A diamond-stitched backrest finished with a natural wood top rail. It holds the back upright and steady, and it looks at home in a living room.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 05 EVERYDAY -->
+<section class="life pad" id="life">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom:1rem">SENA in everyday life</p>
+    <h2>Sit Down. Stand Up. Live Comfortably.</h2>
+    <p class="lead">From reading in the afternoon to reaching for a phone, SENA fits into the ordinary moments of a day at home.</p>
+    <div class="life-grid">
+      <div class="vcard l1">
+        <video class="loop" muted loop playsinline preload="metadata" poster="img/nenek-poster.webp" aria-label="An older woman sitting in the SENA chair, taking things from the side pockets, then standing up"><source src="vid/nenek.mp4" type="video/mp4"></video>
+        <button class="vbtn" type="button" aria-label="Play video"><span class="dot"><svg class="ico-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="ico-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.5 2h3.2v12H3.5zM9.3 2h3.2v12H9.3z"/></svg></span></button>
+        <span class="chip">Sitting comfortably</span>
+      </div>
+      <figure class="photo l2">
+        <img src="img/crop-pocket.webp" alt="Phone, wallet and water bottle kept in the denim pockets" loading="lazy">
+        <figcaption>Using a smartphone, belongings in reach.</figcaption>
+      </figure>
+      <figure class="photo l3">
+        <img src="img/tangan.webp" alt="A hand resting on the armrest beside the button" loading="lazy" style="object-position:60% 50%">
+        <figcaption>Using the armrests for support.</figcaption>
+      </figure>
+      <div class="vcard l4">
+        <video class="loop" muted loop playsinline preload="metadata" poster="img/kakek-poster.webp" aria-label="An older man reading a book in the SENA chair, putting it in a pocket, then standing up"><source src="vid/kakek.mp4" type="video/mp4"></video>
+        <button class="vbtn" type="button" aria-label="Play video"><span class="dot"><svg class="ico-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="ico-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.5 2h3.2v12H3.5zM9.3 2h3.2v12H9.3z"/></svg></span></button>
+        <span class="chip">Reading a book, then standing up</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 GALLERY -->
+<section class="gallery pad" id="gallery">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom:1rem">Product gallery</p>
+    <h2>Every Angle, Every Detail.</h2>
+    <div class="gal" id="gal">
+      <div class="stack">
+        <button class="g ar-p focus-chair" type="button" data-full="img/isometri.webp" data-cap="Isometric view"><img src="img/isometri.webp" alt="SENA Comfort Chair, isometric view" loading="lazy"><span class="chip">Isometric view</span></button>
+        <button class="g ar-l" type="button" data-full="img/tangan.webp" data-cap="Detail: the armrest mechanism"><img src="img/tangan.webp" alt="Hand on the armrest mechanism button" loading="lazy"><span class="chip">Detail: armrest mechanism</span></button>
+        <button class="g ar-p focus-chair" type="button" data-full="img/kanan.webp" data-cap="Right side view"><img src="img/kanan.webp" alt="SENA Comfort Chair, right side view" loading="lazy"><span class="chip">Right side view</span></button>
+      </div>
+      <div class="stack">
+        <button class="g ar-p focus-chair" type="button" data-full="img/depan.webp" data-cap="Front view"><img src="img/depan.webp" alt="SENA Comfort Chair, front view" loading="lazy"><span class="chip">Front view</span></button>
+        <button class="g ar-s" type="button" data-full="img/logo.webp" data-cap="Detail: the SENA mark"><img src="img/logo.webp" alt="The SENA mark on the armrest end of the frame" loading="lazy" style="object-position:62% 52%"><span class="chip">Detail: the SENA mark</span></button>
+        <button class="g ar-l" type="button" data-full="img/atas.webp" data-cap="Top view"><img src="img/atas.webp" alt="SENA Comfort Chair seen from above" loading="lazy"><span class="chip">Top view</span></button>
+      </div>
+      <div class="stack">
+        <button class="g ar-p focus-chair" type="button" data-full="img/kiri.webp" data-cap="Left side view"><img src="img/kiri.webp" alt="SENA Comfort Chair, left side view with six denim pockets" loading="lazy"><span class="chip">Left side view</span></button>
+        <button class="g ar-p focus-chair" type="button" data-full="img/belakang.webp" data-cap="Back view"><img src="img/belakang.webp" alt="SENA Comfort Chair, back view" loading="lazy"><span class="chip">Back view</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 07 CLOSING / FOOTER -->
+<footer class="closing pad" id="contact">
+  <div class="wrap">
+    <h2 class="big">SUPPORT EVERY <em>NEW</em> AGE.</h2>
+    <p class="sub">Making everyday moments a little easier, safer, and more comfortable.</p>
+    <a class="btn light" href="#meet">Discover SENA
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+    </a>
+    <div class="foot">
+      <div>
+        <div class="word">SENA</div>
+        <p>A functional chair for older adults, designed around ergonomics, safety and comfort.</p>
+        <div class="mark"><img src="img/logo.webp" alt="The SENA mark on the chair frame" loading="lazy"><span>The SENA mark, on the armrest end of every chair.</span></div>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#features">Features</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="note-list"><li>hello@yourdomain.com</li><li>+62 000 0000 0000</li><li>Your address, City, Country</li><li class="note">Placeholder details, to be replaced.</li></ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul><li><a href="#contact">Instagram</a></li><li><a href="#contact">TikTok</a></li><li><a href="#contact">YouTube</a></li><li><a href="#contact">WhatsApp</a></li></ul>
+      </div>
+    </div>
+    <p class="legal">&copy; <span id="yr">2026</span> SENA. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" type="button" aria-label="Close">&times;</button>
+  <button class="pv" type="button" aria-label="Previous photo">&#8249;</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="nx" type="button" aria-label="Next photo">&#8250;</button>
+</div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* menu */
+  var btn=$('.menu-btn'),nav=$('#nav');
+  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false')});
+  $$('a',nav).forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')})});
+
+  /* hero views */
+  var img=$('#heroImg'),tag=$('#heroTag');
+  $$('.thumb').forEach(function(t){
+    t.addEventListener('click',function(){
+      $$('.thumb').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      t.setAttribute('aria-pressed','true');
+      img.style.opacity='0';
+      setTimeout(function(){img.src=t.dataset.src;img.alt=t.dataset.alt;tag.textContent=t.dataset.label;img.onload=function(){img.style.opacity='1'};setTimeout(function(){img.style.opacity='1'},400)},170);
+    });
+  });
+
+  /* hero parallax on pointer devices */
+  var hero=$('#heroInner'),wm=$('#wordmark'),card=$('#heroCard');
+  if(!reduce&&window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    hero.addEventListener('pointermove',function(e){
+      var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      wm.style.transform='translate('+(x*-26)+'px,'+(y*-12)+'px)';
+      card.style.transform='translate('+(x*14)+'px,'+(y*8)+'px)';
+    });
+    hero.addEventListener('pointerleave',function(){wm.style.transform='';card.style.transform=''});
+  }
+
+  /* brand film */
+  var film=$('#film'),fb=$('#filmBtn');
+  fb.addEventListener('click',function(){film.controls=true;film.muted=false;var p=film.play();if(p&&p.catch)p.catch(function(){});fb.hidden=true});
+  film.addEventListener('ended',function(){film.controls=false;film.currentTime=0;fb.hidden=false});
+
+  /* looping life videos */
+  $$('.vcard').forEach(function(c){
+    var v=$('video.loop',c),b=$('.vbtn',c);
+    if(!v)return;
+    var manual=false;
+    function sync(){c.classList.toggle('playing',!v.paused);b.setAttribute('aria-label',v.paused?'Play video':'Pause video')}
+    v.addEventListener('play',sync);v.addEventListener('pause',sync);
+    b.addEventListener('click',function(){if(v.paused){manual=false;var p=v.play();if(p&&p.catch)p.catch(function(){})}else{manual=true;v.pause()}});
+    if(!reduce&&'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){
+        if(manual)return;
+        if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause();
+      })},{threshold:.4}).observe(v);
+    }
+  });
+
+  /* lightbox */
+  var items=$$('#gal .g'),lb=$('#lb'),lbImg=$('#lbImg'),lbCap=$('#lbCap'),cur=0,last=null;
+  function show(i){cur=(i+items.length)%items.length;var it=items[cur];lbImg.src=it.dataset.full;lbImg.alt=$('img',it).alt;lbCap.textContent=it.dataset.cap}
+  function open(i){last=document.activeElement;show(i);lb.classList.add('open');document.documentElement.style.overflow='hidden';$('.x',lb).focus()}
+  function close(){lb.classList.remove('open');document.documentElement.style.overflow='';if(last)last.focus()}
+  items.forEach(function(it,i){it.addEventListener('click',function(){open(i)})});
+  $('.x',lb).addEventListener('click',close);
+  $('.pv',lb).addEventListener('click',function(){show(cur-1)});
+  $('.nx',lb).addEventListener('click',function(){show(cur+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);
+  });
+
+  try{$('#yr').textContent=new Date().getFullYear()}catch(e){}
+})();
+</script>
+
+</body>
+</html>
